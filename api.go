@@ -678,6 +678,10 @@ func NewContext(params Params) (ctx *Context, err Error) {
 		return nil, errorf("Only N=16,24,32,64 are supported")
 	}
 
+	if params.Func != SHA2 && params.Func != SHAKE && params.Func != SHAKE256 {
+		return nil, errorf("Unsupported hash function: %d", params.Func)
+	}
+
 	if params.D == 0 {
 		return nil, errorf("D can't be zero")
 	}

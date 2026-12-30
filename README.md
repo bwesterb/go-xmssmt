@@ -76,6 +76,12 @@ by the RFC by checking `Context.FromRFC()` and `Context.FromNIST()`.
 Changes
 -------
 
+### Unreleased
+- Reject unsupported hash-function selectors in `NewContext` with an error.
+  This also prevents a size-correct public key with an unsupported selector
+  from panicking during `PublicKey.UnmarshalBinary`. Supported parameter
+  encodings are unchanged.
+
 ### 1.6.2 (19-11-2026)
 - Fixed a **security** issue: `Signature.UnmarshalBinary` and
   `PublicKey.UnmarshalBinary` panicked with an out-of-bounds slice on malformed
